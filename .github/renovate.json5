@@ -4,10 +4,6 @@
   automergeType: 'pr',
   packageRules: [
     {
-      matchPackageNames: ['aquasecurity/trivy-action'],
-      versioning: 'github-releases',
-    },
-    {
       matchPackageNames: ['^elstudio/actions-settings(\\/.*)?$', 'elstudio/actions-settings'],
       enabled: false,
       groupName: 'elstudio actions-settings',

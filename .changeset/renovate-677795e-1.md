@@ -1,5 +1,5 @@
 ---
-'@bfra.me/.github': major
+'@bfra.me/.github': minor
 ---
 
 Security update for npm dependency `minimatch` from `10.2.6` to `11.0.1`

@@ -1,5 +1,90 @@
 # @bfra.me/.github
 
+## 4.44.0
+### Minor Changes
+
+
+- Update npm dependency `vite` from `8.3.4` to `8.4.0` ([#2945](https://github.com/bfra-me/.github/pull/2945))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.144.2` to `0.158.1` ([#2940](https://github.com/bfra-me/.github/pull/2940))
+
+
+- Security update for npm dependency `glob` from `13.0.6` to `14.0.2` ([#2925](https://github.com/bfra-me/.github/pull/2925))
+  
+  **Multi-package update** across 1 packages.
+
+- Security update for GitHub Actions workflow dependency `ossf/scorecard-action` from `2.5.0` to `2.6.0` ([#2941](https://github.com/bfra-me/.github/pull/2941))
+
+
+- Update npm dependency `bfra-me/renovate-config` from `5.2.1` to `5.3.2` ([#2939](https://github.com/bfra-me/.github/pull/2939))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `prettier` from `3.9.10` to `3.10.1` ([#2944](https://github.com/bfra-me/.github/pull/2944))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `eslint` from `10.13.0` to `10.16.0` ([#2943](https://github.com/bfra-me/.github/pull/2943))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `actions/create-github-app-token` from `3.3.0` to `3.4.0` ([#2937](https://github.com/bfra-me/.github/pull/2937))
+
+
+- Security update for npm dependency `minimatch` from `10.2.6` to `11.0.1` ([#2926](https://github.com/bfra-me/.github/pull/2926))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `pnpm` from `11.28.6` to `11.29.0` ([#2942](https://github.com/bfra-me/.github/pull/2942))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.85.0` to `10.120.2` ([#2938](https://github.com/bfra-me/.github/pull/2938))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.1` to `8.1.3` ([#2930](https://github.com/bfra-me/.github/pull/2930))
+
+
+- Security update for GitHub Actions workflow dependency `actions/dependency-review-action` from `5.0.0` to `5.0.1` ([#2927](https://github.com/bfra-me/.github/pull/2927))
+
+
+- Group update for npm dependencies: `@bfra.me/eslint-config`, `@bfra.me/prettier-config` ([#2932](https://github.com/bfra-me/.github/pull/2932))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `node` from `24.22.1` to `24.22.3` ([#2929](https://github.com/bfra-me/.github/pull/2929))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `glob` from `14.0.2` to `14.0.6` ([#2934](https://github.com/bfra-me/.github/pull/2934))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `pnpm/action-setup` from `6.1.0` to `6.1.1` ([#2931](https://github.com/bfra-me/.github/pull/2931))
+
+
+- Update npm dependency `minimatch` from `11.0.1` to `11.0.9` ([#2936](https://github.com/bfra-me/.github/pull/2936))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Security update for GitHub Actions workflow dependency `github/codeql-action` from `4.39.0` to `4.39.5` ([#2928](https://github.com/bfra-me/.github/pull/2928))
+
+
+- Update npm dependency `lint-staged` from `17.6.0` to `17.6.2` ([#2935](https://github.com/bfra-me/.github/pull/2935))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `eslint-config-prettier` from `10.1.8` to `10.1.9` ([#2933](https://github.com/bfra-me/.github/pull/2933))
+  
+  **Multi-package update** across 1 packages.
+
+- Drop the `aquasecurity/trivy-action` package rule from the Renovate config: its only setting, `versioning: 'github-releases'`, is a datasource rather than a versioning scheme, so Renovate rejected the config and skipped the repository on every run. ([#2923](https://github.com/bfra-me/.github/pull/2923))
+
 ## 4.43.1
 ### Patch Changes
 

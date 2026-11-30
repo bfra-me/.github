@@ -1,5 +1,23 @@
 # @bfra.me-actions/renovate-changesets
 
+## 0.4.0
+### Minor Changes
+
+
+- Security update for npm dependency `minimatch` from `10.2.6` to `11.0.1` ([#2926](https://github.com/bfra-me/.github/pull/2926))
+  
+  **Multi-package update** for package `renovate-changesets`.
+
+- Write a `minor` bump instead of `major` when the release target is still on a `0.x` version, so a Renovate major dependency update (security updates included) no longer promotes the package to `1.0.0`. `minor`, `patch` and targets at `1.0.0` or later are unchanged, and a target whose version cannot be read keeps the classified bump. ([#2947](https://github.com/bfra-me/.github/pull/2947))
+
+
+### Patch Changes
+
+
+- Update npm dependency `minimatch` from `11.0.1` to `11.0.9` ([#2936](https://github.com/bfra-me/.github/pull/2936))
+  
+  **Multi-package update** for package `renovate-changesets`.
+
 ## 0.3.2
 ### Patch Changes
 

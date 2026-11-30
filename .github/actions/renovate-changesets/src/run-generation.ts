@@ -197,9 +197,10 @@ export async function generateChangesetsFromAnalysis(params: {
   let changesetPath: string
 
   if (useFallback) {
-    // compatibility.releases carries the uncapped classification.bumpType, matching the
-    // multi-package path below. params.changesetType is capped by capChangesetType; whether
-    // either path should honour that cap is an open question, so both stay uncapped for now.
+    // cappedReleases carries classification.bumpType with the 0.x rule applied per target (a
+    // major bump on a 0.x package is written as minor), matching the multi-package path below.
+    // params.changesetType, which capChangesetType caps, is still not applied on either path;
+    // that is tracked in issue #2948.
     const writtenPath = await writeRenovateChangeset(
       {releases: cappedReleases, summary: changesetContent},
       params.workingDirectory,

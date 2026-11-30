@@ -43,3 +43,51 @@ describe('createZeroMajorCap', () => {
     expect(cap('versionless', 'major')).toBe('major')
   })
 })
+
+describe('createZeroMajorCap with duplicate package names', () => {
+  const member = {name: 'dup', version: '0.3.2', workspaceMember: true}
+  const nonMember = {name: 'dup', version: '2.0.0', workspaceMember: false}
+
+  it.each([
+    ['member first', [member, nonMember]],
+    ['non-member first', [nonMember, member]],
+  ])('uses the workspace member version (%s)', (_label, packages) => {
+    expect(createZeroMajorCap(packages)('dup', 'major')).toBe('minor')
+  })
+
+  it.each([
+    [
+      'member first',
+      [
+        {...member, version: '2.0.0'},
+        {...nonMember, version: '0.3.2'},
+      ],
+    ],
+    [
+      'non-member first',
+      [
+        {...nonMember, version: '0.3.2'},
+        {...member, version: '2.0.0'},
+      ],
+    ],
+  ])('does not cap on a non-member 0.x copy of a 1.x member (%s)', (_label, packages) => {
+    expect(createZeroMajorCap(packages)('dup', 'major')).toBe('major')
+  })
+
+  it('falls back to a non-member when no member has that name, like the target lookup', () => {
+    expect(createZeroMajorCap([{...nonMember, version: '0.3.2'}])('dup', 'major')).toBe('minor')
+  })
+
+  it('keeps the first entry among several non-members, like the target lookup', () => {
+    const cap = createZeroMajorCap([
+      {...nonMember, version: '0.3.2'},
+      {...nonMember, version: '2.0.0'},
+    ])
+    expect(cap('dup', 'major')).toBe('minor')
+  })
+
+  it('treats a missing workspaceMember flag as a member', () => {
+    const cap = createZeroMajorCap([{name: 'dup', version: '0.3.2'}, nonMember])
+    expect(cap('dup', 'major')).toBe('minor')
+  })
+})

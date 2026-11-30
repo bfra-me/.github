@@ -19,12 +19,26 @@ export function capZeroMajorBump(bump: BumpType, targetVersion: string | undefin
 /**
  * Build the per-target cap for the release targets the workspace analyzer already discovered. A
  * target that was not discovered has no readable version, so its bump stays as classified.
+ *
+ * Discovery can list one name more than once, including copies with `workspaceMember: false`. The
+ * workspace member wins, and a non-member is used only when no member has that name, which is the
+ * order the target lookup in `run-generation.ts` follows.
  */
 export function createZeroMajorCap(
-  packages: Pick<WorkspacePackage, 'name' | 'version'>[],
+  packages: Pick<WorkspacePackage, 'name' | 'version' | 'workspaceMember'>[],
 ): (packageName: string, bump: BumpType) => BumpType {
-  const versions = new Map(packages.map(pkg => [pkg.name, pkg.version]))
-  return (packageName, bump) => capZeroMajorBump(bump, versions.get(packageName))
+  const members = new Map<string, string | undefined>()
+  const nonMembers = new Map<string, string | undefined>()
+  for (const pkg of packages) {
+    // The first entry per name wins in each group, as `find` does in the target lookup.
+    const group = pkg.workspaceMember === false ? nonMembers : members
+    if (!group.has(pkg.name)) group.set(pkg.name, pkg.version)
+  }
+  return (packageName, bump) =>
+    capZeroMajorBump(
+      bump,
+      members.has(packageName) ? members.get(packageName) : nonMembers.get(packageName),
+    )
 }
 
 function hasZeroMajor(version: string | undefined): boolean {

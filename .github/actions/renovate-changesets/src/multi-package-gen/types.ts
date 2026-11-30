@@ -14,6 +14,11 @@ export interface MultiPackageChangesetConfig {
   includeRelationshipInfo: boolean
   maxChangesetsPerPR: number
   enableDeduplication: boolean
+  /** Adjusts the bump written for one release target; the default writes the bump unchanged. */
+  resolveReleaseType?: (
+    packageName: string,
+    bump: 'patch' | 'minor' | 'major',
+  ) => 'patch' | 'minor' | 'major'
   deduplicationConfig?: {
     enableContentDeduplication: boolean
     enableSemanticDeduplication: boolean

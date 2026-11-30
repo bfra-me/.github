@@ -15,6 +15,7 @@ import {analyzeMultiPackageUpdate} from './multi-package-analyzer.js'
 import {generateMultiPackageChangesets} from './multi-package-changeset-generator.js'
 import {getRootPackageName} from './run-generation-helpers.js'
 import {setRunGenerationOutputs} from './run-generation-outputs.js'
+import {createZeroMajorCap} from './zero-major-cap.js'
 
 export interface RunGenerationResult {
   changesetContent: string
@@ -173,8 +174,16 @@ export async function generateChangesetsFromAnalysis(params: {
     affectedPackages: releasableAffectedPackages,
   }
   const compatibility = adaptClassifiedUpdates(extracted, classification, releaseNames)
+  // A major bump on a 0.x target would publish 1.0.0, so it is written as minor. Versions come from
+  // the workspace discovery above, which read each target's package.json.
+  const capZeroMajor = createZeroMajorCap(multiPackageAnalysis.workspacePackages)
+  const cappedReleases = compatibility.releases.map(release => ({
+    ...release,
+    type: capZeroMajor(release.name, release.type),
+  }))
 
   const multiPackageConfig = {
+    resolveReleaseType: capZeroMajor,
     workingDirectory: params.workingDirectory,
     useOfficialChangesets: true,
     createSeparateChangesets: multiPackageAnalysis.recommendations.createSeparateChangesets,
@@ -188,11 +197,12 @@ export async function generateChangesetsFromAnalysis(params: {
   let changesetPath: string
 
   if (useFallback) {
-    // compatibility.releases carries the uncapped classification.bumpType, matching the
-    // multi-package path below. params.changesetType is capped by capChangesetType; whether
-    // either path should honour that cap is an open question, so both stay uncapped for now.
+    // cappedReleases carries classification.bumpType with the 0.x rule applied per target (a
+    // major bump on a 0.x package is written as minor), matching the multi-package path below.
+    // params.changesetType, which capChangesetType caps, is still not applied on either path;
+    // that is tracked in issue #2948.
     const writtenPath = await writeRenovateChangeset(
-      {releases: compatibility.releases, summary: changesetContent},
+      {releases: cappedReleases, summary: changesetContent},
       params.workingDirectory,
     )
     changesetPath = writtenPath
@@ -202,7 +212,7 @@ export async function generateChangesetsFromAnalysis(params: {
       filename,
       packages: releaseNames,
       summary: changesetContent,
-      releases: compatibility.releases,
+      releases: cappedReleases,
       relationships: [],
       metadata: {
         isGrouped: extracted.updates.length > 1,
@@ -233,7 +243,7 @@ export async function generateChangesetsFromAnalysis(params: {
     changesetPath = multiPackageResult.filesCreated[0] ?? 'existing'
   }
 
-  const releases = multiPackageResult.changesets[0]?.releases ?? compatibility.releases
+  const releases = multiPackageResult.changesets[0]?.releases ?? cappedReleases
   core.info(`Multi-package changeset generation: ${JSON.stringify(multiPackageResult)}`)
   setRunGenerationOutputs({
     multiPackageResult,

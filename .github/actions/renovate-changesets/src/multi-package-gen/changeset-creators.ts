@@ -8,6 +8,14 @@ import {
   packageHasDependency,
 } from './package-relationship-helpers'
 
+function releaseFor(
+  config: MultiPackageChangesetConfig,
+  name: string,
+  bump: 'patch' | 'minor' | 'major',
+): {name: string; type: 'patch' | 'minor' | 'major'} {
+  return {name, type: config.resolveReleaseType?.(name, bump) ?? bump}
+}
+
 export async function createChangesetInfos(params: {
   dependencies: RenovateDependency[]
   prContext: RenovatePRContext
@@ -77,10 +85,9 @@ export async function createSingleChangeset(params: {
 
   const changesetId = `renovate-${params.shaReference}`
 
-  const releases = params.analysis.affectedPackages.map(packageName => ({
-    name: packageName,
-    type: params.changesetType,
-  }))
+  const releases = params.analysis.affectedPackages.map(packageName =>
+    releaseFor(params.config, packageName, params.changesetType),
+  )
 
   const enhancedSummary = enhanceChangesetSummary(
     params.baseChangesetContent,
@@ -143,7 +150,7 @@ export function createMultipleChangesets(
       filename: `${changesetId}.md`,
       packages: [packageName],
       summary: enhancedSummary,
-      releases: [{name: packageName, type: changesetType}],
+      releases: [releaseFor(config, packageName, changesetType)],
       relationships: packageRelationships,
       metadata: {
         isGrouped: false,
@@ -200,7 +207,7 @@ export function createGroupedChangesets(
       group,
     )
 
-    const releases = group.map(pkg => ({name: pkg, type: changesetType}))
+    const releases = group.map(pkg => releaseFor(config, pkg, changesetType))
 
     changesets.push({
       id: changesetId,

@@ -71,6 +71,12 @@ jobs:
     secrets: inherit
 ```
 
+### Bump types for `0.x` release targets
+
+The action classifies a dependency update as `major` when the dependency crosses a major version (or its version cannot be compared). Changesets turns a `major` bump on a `0.x` package into `1.0.0`, and a dependency update should not decide that a package is stable. So when a release target's current version has major `0`, the action writes `minor` instead of `major`. This also applies to security updates.
+
+`minor` and `patch` bumps are never changed, and neither are targets at `1.0.0` or later. In a changeset with several release targets, the rule applies per target. If a target's version cannot be read (the target is not a discovered workspace package, or its version is not a valid semver version), the bump stays as classified. Bump the package to `1.0.0` deliberately with a hand-written `major` changeset.
+
 ## Outputs
 
 | Output               | Description                     |

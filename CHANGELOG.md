@@ -1,5 +1,26 @@
 # @bfra.me/.github
 
+## 4.45.0
+### Minor Changes
+
+
+- Update npm dependency `node` from `24.22.3` to `24.23.0` ([#2952](https://github.com/bfra-me/.github/pull/2952))
+  
+  **Multi-package update** across 1 packages.
+
+- Update dependency `bfra-me/.github` from `4.43.1` to `4.44.0` ([#2950](https://github.com/bfra-me/.github/pull/2950))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.2` to `10.120.3` ([#2953](https://github.com/bfra-me/.github/pull/2953))
+
+
+- Update npm dependency `lint-staged` from `17.6.2` to `17.6.3` ([#2954](https://github.com/bfra-me/.github/pull/2954))
+  
+  **Multi-package update** across 1 packages.
+
 ## 4.44.0
 ### Minor Changes
 

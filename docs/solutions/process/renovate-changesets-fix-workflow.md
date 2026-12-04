@@ -195,7 +195,7 @@ After merge to `main`:
 1. The changesets release workflow creates a release PR (`changeset-release/main`)
 2. That PR bumps `renovate-changesets` version in `package.json` and updates `CHANGELOG.md`
 3. When the release PR merges, the commit is tagged twice: `v{ver}` for the repository and `renovate-changesets@{ver}` for the action
-4. In this repository the reusable workflow resolves the action by self-checkout at `GITHUB_WORKFLOW_REF`, so there is no SHA pin to update and the next run picks up the release automatically
+4. In this repository the reusable workflow resolves the action by self-checkout at `job.workflow_sha` (the callee's own commit), so there is no SHA pin to update and the next run picks up the release automatically
 5. External consumers that pin the action by SHA update on their own Renovate schedule
 
 **Version lag is normal** — a fix merged to `main` won't affect existing Renovate PRs until the release lands.

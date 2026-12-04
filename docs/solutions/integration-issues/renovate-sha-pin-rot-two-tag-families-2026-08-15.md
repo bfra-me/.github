@@ -116,7 +116,7 @@ Renovate resolves `bfra-me/.github/.github/actions/renovate-changesets` through 
 
 ## Prevention
 
-**Prefer the reusable workflow over pinning the action.** `bfra-me/.github` reusable workflows resolve action code by self-checkout at `GITHUB_WORKFLOW_REF`, so there is no SHA pin to go stale. Consumers calling the reusable workflow are structurally immune to this failure.
+**Prefer the reusable workflow over pinning the action.** `bfra-me/.github` reusable workflows resolve action code by self-checkout at `job.workflow_sha` (the callee's own commit), so there is no SHA pin to go stale. Consumers calling the reusable workflow are structurally immune to this failure.
 
 **Assume per-package tags need explicit configuration.** Any monorepo publishing `{package}@{ver}` tags alongside repo-level tags will exhibit this. The built-in manager does not warn that it has no resolvable version — it just goes quiet.
 

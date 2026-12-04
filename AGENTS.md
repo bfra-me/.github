@@ -58,7 +58,7 @@ Organization defaults, reusable workflows, custom GitHub Actions, and workflow t
 - **2-space indent** — for TS/JS/JSON/YAML/Markdown
 - **Vitest exclusively** — no Jest. Coverage thresholds: 80% statements/functions/lines, 75% branches
 - **Workspace scripts via tsx** — `#!/usr/bin/env tsx`, function-based, typed with interfaces
-- **Self-checkout pattern** — reusable workflows that call internal actions use `GITHUB_WORKFLOW_REF` to resolve the correct ref for cross-repo checkout (not `github.workflow_sha`, which resolves to the caller's SHA)
+- **Self-checkout pattern** — a reusable workflow that calls an internal action checks out this repo with `repository: ${{ job.workflow_repository }}` and `ref: ${{ job.workflow_sha }}`, which identify the callee's workflow file. `GITHUB_WORKFLOW_REF`, `github.workflow_ref` and `github.workflow_sha` identify the caller
 
 ## ANTI-PATTERNS (THIS PROJECT)
 
@@ -69,7 +69,7 @@ Organization defaults, reusable workflows, custom GitHub Actions, and workflow t
 - `contexts` in branch protection — deprecated, use `checks` instead
 - Cancelling Renovate jobs that push to main
 - `@ts-ignore` / `as any` — strict TypeScript enforced
-- `github.workflow_sha` for cross-repo checkout — resolves to caller's SHA in `workflow_call`; use `GITHUB_WORKFLOW_REF` instead
+- `GITHUB_WORKFLOW_REF`, `github.workflow_ref` or `github.workflow_sha` to check out this repo from a reusable workflow — they identify the caller; use `job.workflow_repository` and `job.workflow_sha`
 
 ## COMMANDS
 
@@ -108,6 +108,6 @@ pnpm run build:monitor            # Build performance analysis
 - Fro Bot uses ONE perpetual report issue titled `Daily Fro Bot Report` (the prompt closes superseded `Daily Maintenance Report`, `Daily Autohealing Report`, and `Org Autohealing Report` issues into it)
 - Org-wide scanning can be narrowed to one repo via the `target-repo` workflow_dispatch input
 - `copilot-instructions.md` references AGENTS.md — keep both in sync
-- Reusable workflows resolve action code via self-checkout at `GITHUB_WORKFLOW_REF` — no hardcoded SHA pins needed for internal actions
+- Reusable workflows resolve action code via self-checkout at `job.workflow_sha` — no hardcoded SHA pins needed for internal actions
 - `update-metadata.yaml` workflow uses local action path without self-checkout pattern (action only runs in this repo)
 - A released action is tagged `{action}@{ver}`; the repo tag `v{ver}` is cut only when the root package also has pending changesets, so the two often land on the same commit but are not guaranteed to (`renovate-changesets@0.2.34` has no companion `v4.16.48`). Renovate's built-in `github-actions` manager resolves only the `v{ver}` family, so an external repo that SHA-pins an action and comments `# {action}@{ver}` gets no updates and rots silently — `marcusrbrown/infra` sat 4 months behind this way. Such consumers need a regex `customManager` with `extractVersionTemplate: '^{action}@(?<version>.+)$'`; see `marcusrbrown/infra` `.github/renovate.json5`. Consumers calling the reusable workflow instead are unaffected

@@ -3,7 +3,7 @@ name: Create Renovate Changeset
 
 on:
   merge_group:
-  pull_request_target:
+  pull_request:
   workflow_call:
     inputs:
       target-package:
@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     if: >-
       endsWith(github.actor, '[bot]') &&
+      github.event.pull_request.head.repo.fork != true &&
       !startsWith(github.head_ref, 'chore/update-action-pins')
     steps:
       - id: get-workflow-access-token

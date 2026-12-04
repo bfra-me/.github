@@ -1,5 +1,31 @@
 # @bfra.me/.github
 
+## 4.46.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `actions/setup-node` from `7.1.0` to `7.2.0` ([#2956](https://github.com/bfra-me/.github/pull/2956))
+
+
+- Update dependency `bfra-me/.github` from `4.44.0` to `4.45.0` ([#2964](https://github.com/bfra-me/.github/pull/2964))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.3` to `10.120.4` ([#2957](https://github.com/bfra-me/.github/pull/2957))
+
+
+- Update npm dependency `minimatch` from `11.0.9` to `11.0.10` ([#2960](https://github.com/bfra-me/.github/pull/2960))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `glob` from `14.0.6` to `14.0.7` ([#2955](https://github.com/bfra-me/.github/pull/2955))
+  
+  **Multi-package update** across 1 packages.
+
+- Run the Renovate changeset workflow and its template on `pull_request`, because GitHub now blocks `pull_request_target` on public repositories by default. The reusable workflow checks out its action at its own commit (`job.workflow_sha`) instead of the caller's ref, so callers on `pull_request` get the pinned action. ([#2962](https://github.com/bfra-me/.github/pull/2962))
+
 ## 4.45.0
 ### Minor Changes
 

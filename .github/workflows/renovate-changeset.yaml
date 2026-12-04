@@ -3,7 +3,7 @@ name: Create Renovate Changeset
 
 on:
   merge_group:
-  pull_request_target:
+  pull_request:
   workflow_call:
     inputs:
       target-package:
@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     if: >-
       endsWith(github.actor, '[bot]') &&
+      github.event.pull_request.head.repo.fork != true &&
       !startsWith(github.head_ref, 'chore/update-action-pins')
     steps:
       - id: get-workflow-access-token
@@ -63,15 +64,11 @@ jobs:
           ref: ${{ github.head_ref }}
           token: ${{ steps.get-workflow-access-token.outputs.token || steps.get-workflow-access-token-legacy.outputs.token }}
 
-      - id: workflow-ref
-        name: Resolve workflow ref
-        run: echo "ref=${GITHUB_WORKFLOW_REF##*@}" >> "$GITHUB_OUTPUT"
-
       - name: Checkout action
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: bfra-me/.github
-          ref: ${{ steps.workflow-ref.outputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           token: ${{ steps.get-workflow-access-token.outputs.token || steps.get-workflow-access-token-legacy.outputs.token }}
           path: .bfra-me-github
           sparse-checkout: .github/actions/renovate-changesets

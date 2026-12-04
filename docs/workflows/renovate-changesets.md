@@ -4,7 +4,7 @@ Reusable workflow and org-wide template for automatically generating changeset f
 
 ## Overview
 
-The `renovate-changeset` reusable workflow wraps the [`renovate-changesets` action](../../.github/actions/renovate-changesets/README.md) with the standard bfra-me authentication and git setup. It runs on `pull_request_target` and `merge_group` events, or can be called from other workflows via `workflow_call`.
+The `renovate-changeset` reusable workflow wraps the [`renovate-changesets` action](../../.github/actions/renovate-changesets/README.md) with the standard bfra-me authentication and git setup. It runs on `pull_request` and `merge_group` events, or can be called from other workflows via `workflow_call`.
 
 ## Workflow Template
 
@@ -15,7 +15,7 @@ name: Renovate Changesets
 
 on:
   merge_group:
-  pull_request_target:
+  pull_request:
 
 permissions:
   contents: read

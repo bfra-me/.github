@@ -46,6 +46,20 @@ on:
         description: Prompt passed by reusable caller workflow
         required: true
         type: string
+    # Declared so actionlint accepts the secrets read below; all optional.
+    secrets:
+      FRO_BOT_PAT:
+        description: GitHub PAT for Fro Bot
+        required: false
+      OPENCODE_AUTH_JSON:
+        description: OpenCode authentication configuration
+        required: false
+      OPENCODE_CONFIG:
+        description: OpenCode runtime configuration
+        required: false
+      FRO_BOT_TRACE_TOKEN:
+        description: Trace collector token (optional; tracing is off without it)
+        required: false
 
 permissions:
   contents: read
@@ -579,6 +593,8 @@ jobs:
           PROMPT: ${{ steps.resolve.outputs.prompt }}
         with:
           isolate-agent: true
+          trace-endpoint: https://traces.fro.bot/fro-bot/v1/traces
+          trace-headers: 'Authorization: Bearer ${{ secrets.FRO_BOT_TRACE_TOKEN }}'
           github-token: ${{ secrets.FRO_BOT_PAT }}
           auth-json: ${{ secrets.OPENCODE_AUTH_JSON }}
           model: ${{ vars.FRO_BOT_MODEL }}

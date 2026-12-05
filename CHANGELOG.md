@@ -1,5 +1,38 @@
 # @bfra.me/.github
 
+## 4.47.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.160.0` to `0.161.0` ([#2968](https://github.com/bfra-me/.github/pull/2968))
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.158.1` to `0.160.0` ([#2958](https://github.com/bfra-me/.github/pull/2958))
+
+
+- Update npm dependency `flatted` from `3.4.4` to `3.5.0` ([#2965](https://github.com/bfra-me/.github/pull/2965))
+  
+  **Multi-package update** across 1 packages.
+
+- Update dependency `bfra-me/.github` from `4.45.0` to `4.46.0` ([#2966](https://github.com/bfra-me/.github/pull/2966))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.161.0` to `0.161.1` ([#2970](https://github.com/bfra-me/.github/pull/2970))
+
+
+- Update npm dependency `flatted` from `3.5.0` to `3.5.1` ([#2969](https://github.com/bfra-me/.github/pull/2969))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `vite` from `8.4.0` to `8.4.1` ([#2973](https://github.com/bfra-me/.github/pull/2973))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.4` to `10.120.5` ([#2971](https://github.com/bfra-me/.github/pull/2971))
+
 ## 4.46.0
 ### Minor Changes
 

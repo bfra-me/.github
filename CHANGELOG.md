@@ -1,5 +1,52 @@
 # @bfra.me/.github
 
+## 4.48.0
+### Minor Changes
+
+
+- Update npm dependency `flatted` from `3.5.1` to `3.6.0` ([#2980](https://github.com/bfra-me/.github/pull/2980))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.163.0` to `0.164.0` ([#2979](https://github.com/bfra-me/.github/pull/2979))
+
+
+- Update npm dependency `node` from `24.23.0` to `24.24.0` ([#2983](https://github.com/bfra-me/.github/pull/2983))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.162.0` to `0.163.0` ([#2977](https://github.com/bfra-me/.github/pull/2977))
+
+
+- Update npm dependency `lint-staged` from `17.6.3` to `17.7.0` ([#2984](https://github.com/bfra-me/.github/pull/2984))
+  
+  **Multi-package update** across 1 packages.
+
+### Patch Changes
+
+
+- Update npm dependency `js-yaml` from `4.3.2` to `4.3.3` ([#2986](https://github.com/bfra-me/.github/pull/2986))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `glob` from `14.0.7` to `14.0.8` ([#2988](https://github.com/bfra-me/.github/pull/2988))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `js-yaml@\>=3.0.0 <3.15.1` from `3.15.2` to `3.15.3` ([#2987](https://github.com/bfra-me/.github/pull/2987))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `github/codeql-action` from `4.39.5` to `4.39.6` ([#2982](https://github.com/bfra-me/.github/pull/2982))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.5` to `10.120.6` ([#2985](https://github.com/bfra-me/.github/pull/2985))
+
+
+- Update npm dependency `flatted` from `3.6.0` to `3.6.1` ([#2981](https://github.com/bfra-me/.github/pull/2981))
+  
+  **Multi-package update** across 1 packages.
+
 ## 4.47.0
 ### Minor Changes
 

@@ -9,7 +9,7 @@ overrides:
   esbuild@>=0.17.0 <0.28.1: '>=0.28.1'
   fast-uri@>=3.0.0 <3.1.5: '>=3.1.5'
   flatted: 3.6.1
-  js-yaml@>=3.0.0 <3.15.1: 3.15.2
+  js-yaml@>=3.0.0 <3.15.1: 3.15.3
   undici@<6.27.0: '>=6.27.0'
   vite@>=8.0.0 <=8.0.4: '>=8.0.5'
 
@@ -2100,8 +2100,8 @@ packages:
   js-tokens@10.0.0:
     resolution: {integrity: sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q==}
 
-  js-yaml@3.15.2:
-    resolution: {integrity: sha512-6EuL879VkRA+1Cz578mKMiKvjPNEuk6+r1JaFzoSWejZmtf7xWbIyw1e3KkxlkzTIt9Taw6JBhEppG7utc1P+w==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
   js-yaml@4.3.3:
@@ -5051,7 +5051,7 @@ snapshots:
 
   js-tokens@10.0.0: {}
 
-  js-yaml@3.15.2:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
@@ -5762,7 +5762,7 @@ snapshots:
   read-yaml-file@1.1.0:
     dependencies:
       graceful-fs: 4.2.11
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
       pify: 4.0.1
       strip-bom: 3.0.0
 

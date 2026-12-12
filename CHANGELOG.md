@@ -1,5 +1,38 @@
 # @bfra.me/.github
 
+## 4.49.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.164.1` to `0.165.0` ([#2997](https://github.com/bfra-me/.github/pull/2997))
+
+
+- Update npm dependency `eslint-config-prettier` from `10.1.9` to `10.2.0` ([#2994](https://github.com/bfra-me/.github/pull/2994))
+  
+  **Multi-package update** across 1 packages.
+
+### Patch Changes
+
+
+- Update npm dependency `minimatch` from `11.0.10` to `11.0.11` ([#2992](https://github.com/bfra-me/.github/pull/2992))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `vite` from `8.4.1` to `8.4.2` ([#2993](https://github.com/bfra-me/.github/pull/2993))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.164.0` to `0.164.1` ([#2990](https://github.com/bfra-me/.github/pull/2990))
+
+
+- Update npm dependency `glob` from `14.0.8` to `14.0.9` ([#2995](https://github.com/bfra-me/.github/pull/2995))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `minimatch` from `11.0.11` to `11.0.12` ([#2996](https://github.com/bfra-me/.github/pull/2996))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
 ## 4.48.0
 ### Minor Changes
 

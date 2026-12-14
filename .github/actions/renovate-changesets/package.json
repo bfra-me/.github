@@ -1,6 +1,6 @@
 {
   "name": "renovate-changesets",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "private": true,
   "description": "GitHub Action to generate changeset files for Renovate dependency updates",
   "keywords": [

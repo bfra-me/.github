@@ -1,5 +1,13 @@
 # update-repository-settings
 
+## 0.4.4
+### Patch Changes
+
+
+- Refresh pnpm lockfile dependencies ([#3003](https://github.com/bfra-me/.github/pull/3003))
+  
+  **Multi-package update** for package `update-repository-settings`.
+
 ## 0.4.3
 ### Patch Changes
 

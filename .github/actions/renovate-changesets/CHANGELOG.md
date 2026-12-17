@@ -1,5 +1,17 @@
 # @bfra.me-actions/renovate-changesets
 
+## 0.4.4
+### Patch Changes
+
+
+- Refresh pnpm lockfile dependencies ([#3003](https://github.com/bfra-me/.github/pull/3003))
+  
+  **Multi-package update** for package `renovate-changesets`.
+
+- Update npm dependency `minimatch` from `11.0.12` to `11.0.13` ([#3010](https://github.com/bfra-me/.github/pull/3010))
+  
+  **Multi-package update** for package `renovate-changesets`.
+
 ## 0.4.3
 ### Patch Changes
 

@@ -1,5 +1,39 @@
 # @bfra.me/.github
 
+## 4.50.0
+### Minor Changes
+
+
+- Update npm dependency `eslint` from `10.16.0` to `10.17.0` ([#3008](https://github.com/bfra-me/.github/pull/3008))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.166.0` to `0.167.0` ([#3011](https://github.com/bfra-me/.github/pull/3011))
+
+
+### Patch Changes
+
+
+- Refresh pnpm lockfile dependencies ([#3003](https://github.com/bfra-me/.github/pull/3003))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `minimatch` from `11.0.12` to `11.0.13` ([#3010](https://github.com/bfra-me/.github/pull/3010))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.3` to `8.1.4` ([#3007](https://github.com/bfra-me/.github/pull/3007))
+
+
+- Update npm dependency `tsx` from `4.23.15` to `4.23.16` ([#3009](https://github.com/bfra-me/.github/pull/3009))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `github/codeql-action` from `4.39.6` to `4.39.7` ([#3006](https://github.com/bfra-me/.github/pull/3006))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.7` to `10.120.8` ([#3005](https://github.com/bfra-me/.github/pull/3005))
+
 ## 4.49.0
 ### Minor Changes
 

@@ -1,5 +1,36 @@
 # @bfra.me/.github
 
+## 4.51.0
+### Minor Changes
+
+
+- Update dependency `bfra-me/.github` from `4.49.0` to `4.50.0` ([#3014](https://github.com/bfra-me/.github/pull/3014))
+
+
+- Update GitHub Actions workflow dependency `actions/create-github-app-token` from `3.4.0` to `3.5.0` ([#3019](https://github.com/bfra-me/.github/pull/3019))
+
+
+### Patch Changes
+
+
+- Update npm dependency `vite` from `8.4.3` to `8.4.4` ([#3018](https://github.com/bfra-me/.github/pull/3018))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `vite` from `8.4.2` to `8.4.3` ([#3017](https://github.com/bfra-me/.github/pull/3017))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.167.0` to `0.167.1` ([#3013](https://github.com/bfra-me/.github/pull/3013))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.8` to `10.120.9` ([#3020](https://github.com/bfra-me/.github/pull/3020))
+
+
+- Update npm dependency `prettier` from `3.10.2` to `3.10.3` ([#3016](https://github.com/bfra-me/.github/pull/3016))
+  
+  **Multi-package update** across 1 packages.
+
 ## 4.50.0
 ### Minor Changes
 

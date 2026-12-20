@@ -1,5 +1,13 @@
 # @bfra.me-actions/renovate-changesets
 
+## 0.4.5
+### Patch Changes
+
+
+- Update npm dependency `minimatch` from `11.0.13` to `11.0.15` ([#3021](https://github.com/bfra-me/.github/pull/3021))
+  
+  **Multi-package update** for package `renovate-changesets`.
+
 ## 0.4.4
 ### Patch Changes
 

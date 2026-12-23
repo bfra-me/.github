@@ -1,5 +1,40 @@
 # @bfra.me/.github
 
+## 4.52.0
+### Minor Changes
+
+
+- Update dependency `bfra-me/.github` from `4.50.0` to `4.51.0` ([#3023](https://github.com/bfra-me/.github/pull/3023))
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.167.1` to `0.168.0` ([#3030](https://github.com/bfra-me/.github/pull/3030))
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.168.0` to `0.169.0` ([#3031](https://github.com/bfra-me/.github/pull/3031))
+
+
+### Patch Changes
+
+
+- Update npm dependency `minimatch` from `11.0.15` to `11.0.17` ([#3025](https://github.com/bfra-me/.github/pull/3025))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `minimatch` from `11.0.18` to `11.0.19` ([#3029](https://github.com/bfra-me/.github/pull/3029))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `lint-staged` from `17.7.0` to `17.7.1` ([#3032](https://github.com/bfra-me/.github/pull/3032))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.9` to `10.120.10` ([#3027](https://github.com/bfra-me/.github/pull/3027))
+
+
+- Update npm dependency `minimatch` from `11.0.17` to `11.0.18` ([#3026](https://github.com/bfra-me/.github/pull/3026))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
 ## 4.51.0
 ### Minor Changes
 

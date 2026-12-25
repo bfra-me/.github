@@ -1,5 +1,39 @@
 # @bfra.me/.github
 
+## 4.53.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.170.0` to `0.171.0` ([#3042](https://github.com/bfra-me/.github/pull/3042))
+
+
+- Update dependency `bfra-me/.github` from `4.51.0` to `4.52.0` ([#3034](https://github.com/bfra-me/.github/pull/3034))
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.169.0` to `0.170.0` ([#3035](https://github.com/bfra-me/.github/pull/3035))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.11` to `10.120.12` ([#3041](https://github.com/bfra-me/.github/pull/3041))
+
+
+- Update npm dependency `minimatch` from `11.0.19` to `11.0.20` ([#3037](https://github.com/bfra-me/.github/pull/3037))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.10` to `10.120.11` ([#3040](https://github.com/bfra-me/.github/pull/3040))
+
+
+- Update npm dependency `minimatch` from `11.0.20` to `11.0.21` ([#3039](https://github.com/bfra-me/.github/pull/3039))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `vite` from `8.4.4` to `8.4.5` ([#3038](https://github.com/bfra-me/.github/pull/3038))
+  
+  **Multi-package update** across 1 packages.
+
 ## 4.52.0
 ### Minor Changes
 

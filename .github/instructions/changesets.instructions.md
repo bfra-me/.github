@@ -245,19 +245,19 @@ New environment variables required:
 
 ## The `.changeset` File
 
-- Running the command creates a unique markdown file in the `.changeset/` directory (e.g., `.changeset/random-name.md`).
-- This file contains the bump type information and the summary you provided.
+- Create the file by hand in the `.changeset/` directory (e.g., `.changeset/descriptive-name.md`). Do not use the CLI.
+- This file contains the bump type information and the summary.
 - **This file MUST be staged and committed** along with your relevant code changes.
 
 ## Standard Workflow Sequence (When a Changeset is Needed)
 
 1.  Make your code or relevant documentation changes.
 2.  Stage your changes: `git add .`
-3.  Run changeset: `npm run changeset`
-    - Select package(s).
-    - Select bump type (`Patch`, `Minor`, `Major`).
-    - Enter the **concise summary** for the changelog.
-4.  Stage the generated changeset file: `git add .changeset/*.md`
+3.  Write `.changeset/<descriptive-name>.md` by hand:
+    - Name the affected package(s) in the frontmatter.
+    - Select the bump type (`patch`, `minor`, `major`).
+    - Add the **concise summary** for the changelog.
+4.  Stage the changeset file: `git add .changeset/*.md`
 5.  Commit all staged changes (code + changeset file) using your **detailed Git commit message**:
     ```bash
     git commit -m "feat(module): Add new feature X..."

@@ -12,7 +12,7 @@ Organization defaults, reusable workflows, custom GitHub Actions, and workflow t
 ./
 ├── .github/
 │   ├── actions/
-│   │   ├── renovate-changesets/   # Complex action: auto-generates changesets for Renovate PRs (75 src files)
+│   │   ├── renovate-changesets/   # Complex action: auto-generates changesets for Renovate PRs (76 src files)
 │   │   ├── update-metadata/       # Simple action: generates/updates repo metadata (1 src file)
 │   │   └── update-repository-settings/ # Plugin-based action: syncs repo settings from YAML config
 │   ├── workflows/                 # 16 workflows: CI/CD, Fro Bot agent, Copilot setup, security scanning
@@ -102,7 +102,7 @@ pnpm run build:monitor            # Build performance analysis
 - All actions use Node.js 24 runtime (`using: node24` in action manifests)
 - All action manifests use `action.yaml` (standardized)
 - `.github/instructions/` files are consumed by AI tools, not by build system
-- `pnpm` overrides: `jiti` pinned to `<2.7.0` (compatibility), `undici@<6.23.0` forced to `>=6.23.0`
+- `pnpm` overrides live in `pnpm-workspace.yaml` under `overrides:`
 - Fro Bot uses `FRO_BOT_PAT` + `OPENCODE_AUTH_JSON` secrets (separate from `bfra-me[bot]` app)
 - Fro Bot runs one daily unified pass (cron `30 15 * * *`) that does both proactive oversight (detect/report) and reactive autohealing (fix safe), for this repo and across the bfra-me org; there is no separate maintenance schedule or org-autoheal workflow
 - Fro Bot uses ONE perpetual report issue titled `Daily Fro Bot Report` (the prompt closes superseded `Daily Maintenance Report`, `Daily Autohealing Report`, and `Org Autohealing Report` issues into it)

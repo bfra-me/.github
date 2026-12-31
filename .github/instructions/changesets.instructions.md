@@ -165,7 +165,7 @@ Avoid creating changesets for changes that have **no impact or relevance to exte
 
 - ✅ **DO**: Provide _both_ a concise changeset summary (when appropriate) _and_ a detailed Git commit message.
 - ❌ **DON'T**: Use your detailed Git commit message body as the changeset summary.
-- ❌ **DON'T**: Skip running `changeset` for user-relevant changes just because you wrote a good commit message.
+- ❌ **DON'T**: Skip writing a changeset for user-relevant changes just because you wrote a good commit message.
 
 ## Comprehensive Changeset Documentation
 

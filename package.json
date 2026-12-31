@@ -1,6 +1,6 @@
 {
   "name": "@bfra.me/.github",
-  "version": "4.53.0",
+  "version": "4.54.0",
   "private": true,
   "description": "Defaults for the @bfra-me GitHub Organization",
   "keywords": [
@@ -83,7 +83,7 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "glob": "14.0.9",
+    "glob": "15.0.17",
     "husky": "9.1.7",
     "jiti": "2.7.0",
     "lint-staged": "17.7.1",

@@ -1,5 +1,42 @@
 # @bfra.me/.github
 
+## 4.54.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.172.0` to `0.173.0` ([#3048](https://github.com/bfra-me/.github/pull/3048))
+
+
+- Update dependency `bfra-me/.github` from `4.52.0` to `4.53.0` ([#3047](https://github.com/bfra-me/.github/pull/3047))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.12` to `10.120.13` ([#3051](https://github.com/bfra-me/.github/pull/3051))
+
+
+- Update npm dependency `minimatch` from `11.0.22` to `11.0.23` ([#3050](https://github.com/bfra-me/.github/pull/3050))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update GitHub Actions workflow dependency `kentaro-m/auto-assign-action` from `2.0.2` to `2.0.4` ([#3057](https://github.com/bfra-me/.github/pull/3057))
+
+
+- Update npm dependency `minimatch` from `11.0.23` to `11.0.27` ([#3053](https://github.com/bfra-me/.github/pull/3053))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Refresh pnpm lockfile dependencies ([#3052](https://github.com/bfra-me/.github/pull/3052))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `minimatch` from `11.0.27` to `11.0.28` ([#3056](https://github.com/bfra-me/.github/pull/3056))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.4` to `8.1.5` ([#3054](https://github.com/bfra-me/.github/pull/3054))
+
 ## 4.53.0
 ### Minor Changes
 

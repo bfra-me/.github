@@ -1,5 +1,5 @@
 ---
-description: "Guidelines for using Changesets (pnpm changeset) to manage versioning and changelogs."
+description: "Guidelines for writing changesets by hand to manage versioning and changelogs."
 applyTo: ".changeset/*.md,**/package.json"
 ---
 
@@ -101,9 +101,9 @@ Only use `"@bfra.me/.github"` when the change is to root-level files (reusable w
 
 Changesets is used to manage package versioning and generate accurate `CHANGELOG.md` files automatically. It's crucial to use it correctly after making meaningful changes that affect the package from an external perspective or significantly impact internal development workflow documented elsewhere.
 
-## When to Run Changeset
+## When to Write a Changeset
 
-- Run `pnpm changeset` (or `pnpx changeset add`) **after** you have staged (`git add .`) a logical set of changes that should be communicated in the next release's `CHANGELOG.md`.
+- Write a changeset by hand **after** you have staged (`git add .`) a logical set of changes that should be communicated in the next release's `CHANGELOG.md`.
 - This typically includes:
   - **New Features** (Backward-compatible additions)
   - **Bug Fixes** (Fixes to existing functionality)
@@ -126,20 +126,15 @@ Avoid creating changesets for changes that have **no impact or relevance to exte
 
 **Rule of Thumb:** If a user installing or using the `@bfra.me/.github` package wouldn't care about the change, or if a contributor following the main README wouldn't need to know about it for their workflow, you likely don't need a changeset.
 
-## How to Run and What It Asks
+## What to Write
 
-1.  **Run the command**:
-    ```bash
-    pnpm changeset
-    # or
-    pnpx changeset add
-    ```
-2.  **Select Packages**: It will prompt you to select the package(s) affected by your changes using arrow keys and spacebar. If this is not a monorepo, select the main package.
-3.  **Select Bump Type**: Choose the appropriate semantic version bump for **each** selected package:
-    - **`Major`**: For **breaking changes**. Use sparingly.
-    - **`Minor`**: For **new features**.
-    - **`Patch`**: For **bug fixes**, performance improvements, **user-facing documentation changes**, significant refactoring, relevant dependency updates, or impactful build/tooling changes.
-4.  **Enter Summary**: Provide a concise summary of the changes **for the `CHANGELOG.md`**.
+1.  **Create the file**: Add `.changeset/<descriptive-name>.md` in the format shown under [Manual Process](#manual-process-required).
+2.  **Name the packages**: List each affected package in the frontmatter. See [Package Scoping](#package-scoping-critical).
+3.  **Choose the bump type**: Set the appropriate semantic version bump for **each** listed package:
+    - **`major`**: For **breaking changes**. Use sparingly.
+    - **`minor`**: For **new features**.
+    - **`patch`**: For **bug fixes**, performance improvements, **user-facing documentation changes**, significant refactoring, relevant dependency updates, or impactful build/tooling changes.
+4.  **Write the summary**: Provide a concise summary of the changes **for the `CHANGELOG.md`**.
     - **Purpose**: This message is user-facing and explains _what_ changed in the release.
     - **Format**: Use the imperative mood (e.g., "Add feature X", "Fix bug Y", "Update README setup instructions"). Keep it brief, typically a single line.
     - **Audience**: Think about users installing/updating the package or developers consuming its public API/CLI.
@@ -170,7 +165,7 @@ Avoid creating changesets for changes that have **no impact or relevance to exte
 
 - ✅ **DO**: Provide _both_ a concise changeset summary (when appropriate) _and_ a detailed Git commit message.
 - ❌ **DON'T**: Use your detailed Git commit message body as the changeset summary.
-- ❌ **DON'T**: Skip running `changeset` for user-relevant changes just because you wrote a good commit message.
+- ❌ **DON'T**: Skip writing a changeset for user-relevant changes just because you wrote a good commit message.
 
 ## Comprehensive Changeset Documentation
 

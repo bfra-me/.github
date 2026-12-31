@@ -75,13 +75,11 @@ applyTo: '.github/workflows/*.yaml,.github/actions/**/*'
       steps:
         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        - name: Cache dependencies
-          uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        - name: Set up Node.js
+          uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
           with:
-            path: ~/.local/share/pnpm/store
-            key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-            restore-keys:
-              ${{ runner.os }}-pnpm-
+            node-version: 24.x
+            cache: pnpm
         - run: pnpm install --frozen-lockfile
     ```
 

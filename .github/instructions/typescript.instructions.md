@@ -82,7 +82,7 @@ applyTo: '**/*.ts,**/*.tsx'
     - Use DefinitelyTyped (`@types/*`) or package-provided type definitions for third-party libraries.
 
     ```bash
-    npm install --save-dev @types/lodash
+    pnpm add -D @types/lodash
     ```
 
     ```typescript

@@ -38,16 +38,17 @@ applyTo: '.github/workflows/*.yaml,.github/actions/**/*'
           strategy:
             matrix:
               os: [ubuntu-latest, windows-latest]
-              node-version: [16.x, 18.x]
+              node-version: [22.x, 24.x]
           runs-on: ${{ matrix.os }}
           steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                 node-version: ${{ matrix.node-version }}
-            - run: npm install
-            - run: npm test
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm test
     ```
 
   - **Prioritize faster tests**: Run faster tests first to identify failures early in the pipeline.
@@ -72,15 +73,16 @@ applyTo: '.github/workflows/*.yaml,.github/actions/**/*'
 
     ```yaml
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         - name: Cache dependencies
-          uses: actions/cache@v3
+          uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
           with:
-            path: ~/.npm
-            key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+            path: ~/.local/share/pnpm/store
+            key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
             restore-keys:
-              ${{ runner.os }}-npm-
-        - run: npm install
+              ${{ runner.os }}-pnpm-
+        - run: pnpm install --frozen-lockfile
     ```
 
   - **Use reusable actions**: Create and use reusable actions to avoid code duplication.
@@ -96,7 +98,7 @@ applyTo: '.github/workflows/*.yaml,.github/actions/**/*'
     ```yaml
       steps:
         - name: Deploy to production
-          uses: some-action/deploy@v1
+          uses: some-action/deploy@0000000000000000000000000000000000000000 # v1.0.0
           with:
             api_key: ${{ secrets.PRODUCTION_API_KEY }}
     ```
@@ -152,46 +154,48 @@ applyTo: '.github/workflows/*.yaml,.github/actions/**/*'
     build:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         - name: Set up Node.js
-          uses: actions/setup-node@v3
+          uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
           with:
-            node-version: 16.x
+            node-version: 24.x
         - name: Install dependencies
-          run: npm install
+          run: pnpm install --frozen-lockfile
         - name: Lint
-          run: npm run lint
+          run: pnpm run lint
         - name: Build
-          run: npm run build
+          run: pnpm run build
 
     test:
       needs: build
       runs-on: ubuntu-latest
       strategy:
         matrix:
-          node-version: [16.x, 18.x]
+          node-version: [22.x, 24.x]
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         - name: Use Node.js ${{ matrix.node-version }}
-          uses: actions/setup-node@v3
+          uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
           with:
             node-version: ${{ matrix.node-version }}
         - name: Install dependencies
-          run: npm install
+          run: pnpm install --frozen-lockfile
         - name: Run unit tests
-          run: npm run test:unit
+          run: pnpm run test:unit
         - name: Run integration tests
-          run: npm run test:integration
+          run: pnpm run test:integration
         - name: Upload coverage to Codecov
-          uses: codecov/codecov-action@v3
+          uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
 
     deploy:
       needs: test
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         - name: Configure AWS credentials
-          uses: aws-actions/configure-aws-credentials@v1
+          uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
           with:
             aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
             aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

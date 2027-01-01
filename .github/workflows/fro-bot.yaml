@@ -151,6 +151,7 @@ env:
     Before creating any new PR or issue, search for an existing open
     bot-authored PR/issue for the same root cause (in the affected repo).
     Reuse or update the existing item instead of creating a duplicate.
+    The daily report is the exception: follow OUTPUT for it.
 
     SCOPE CAP
     Only auto-heal a fix that is clearly minimal and reversible. If the
@@ -315,8 +316,8 @@ env:
     - Never merge PRs, submit reviews/approvals, close/reopen PRs, or modify
       branch protection in any repo. This workflow may only push fixes,
       open/update PRs, open/update issues, comment on PRs when a fix was
-      pushed, and maintain the single perpetual report issue (which includes
-      closing superseded report issues per OUTPUT FORMAT).
+      pushed, create or update today's report, and close older reports with
+      the one-line comment (see OUTPUT).
     - Never modify secrets, org settings, environments, or branch protection.
     - Never make checks pass by disabling tests, deleting failing
       assertions, lowering coverage thresholds, weakening lint/type rules,
@@ -369,26 +370,45 @@ env:
     smallest safe fix, any constraints or "do not retry" warnings, and how
     to verify. Put these under "Needs Human Attention" in the report.
 
-    OUTPUT FORMAT — PERPETUAL SINGLE ISSUE
-    Maintain exactly one daily report. Find the open issue titled
-    "Daily Fro Bot Report". If it exists, prepend today's update to the top
-    of the issue body. If not, create it.
+    OUTPUT — ONE REPORT ISSUE PER DAY
+    Today's report is the issue titled exactly
+    "Daily Fro Bot Report — YYYY-MM-DD (UTC)", with a literal em dash and
+    today's date from `date -u +%F`. Creating it, updating its body and closing
+    older reports are authorized in this run.
 
-    Perpetual issue hygiene: after updating the single rolling issue, search
-    for any other open issues whose title is "Daily Fro Bot Report" OR any
-    of the superseded titles "Daily Maintenance Report", "Daily Autohealing
-    Report", or "Org Autohealing Report", and close them with a brief
-    comment that links the current report (e.g., "Consolidating into the
-    perpetual Daily Fro Bot Report."). There must be exactly one open report
-    issue when the run finishes.
+    An older report is an issue in this repository, opened by `fro-bot`, whose
+    whole title is either that format with an earlier date, or one of the
+    retired titles: "Daily Fro Bot Report", "Daily Autohealing Report" (with or
+    without a date), "Daily Maintenance Report", "Org Autohealing Report" (with
+    or without a date). A date on a retired title is " — YYYY-MM-DD", with or
+    without " (UTC)".
+    A title that only resembles these is not a report: never close it and never
+    read it as one. A report issue in another repository belongs to that
+    repository's run: never close, edit or carry it forward. Find them with
+    `gh issue list --author fro-bot --state all --limit 200 --json number,title,state,createdAt`
+    and compare the titles yourself.
+    In this run, pass `-R bfra-me/.github` to every `gh issue` command for the
+    report, including the one above.
 
-    To keep the issue bounded: after prepending today's section, replace any
-    individual daily sections older than 14 days with a single
-    "## Historical Summary" section that lists only the count of prior runs
-    and any items that remained unresolved across those runs. If a Historical
-    Summary already exists, update it in place — do not create a second one.
+    1. Read the newest older report: the open one created last, or, when none
+       is open, the closed one created last. Carry forward each item that is
+       still open, with the date it was first reported, and drop what is
+       resolved.
+    2. If today's issue already exists from an earlier run today, keep what
+       that run recorded as done (fixes, PRs, issues) and bring the rest up to
+       date. Immediately before writing, look for today's issue again, in any
+       state. Build the whole report in a local file and write it to the issue
+       body with `--body-file`. If today's issue exists, in any state, update it
+       and make sure it is open; otherwise create it. Never put the report in a
+       comment.
+    3. Read the issue back. Only when it is open and holds the new report, close
+       every older open report with a one-line comment linking today's. If the
+       write failed, close nothing and say so in the run summary.
 
-    Each daily update MUST use this structure. If a section has no rows, do
+    After a successful write, exactly one daily report is open in this
+    repository.
+
+    Today's report MUST use this structure. If a section has no rows, do
     not emit an empty table — write "None." directly under that heading. Use
     links only (no full content duplication). Write "data unavailable" for
     any inaccessible data source.
@@ -468,8 +488,8 @@ env:
     - [items that could not be auto-fixed: exact paths, root cause, smallest
       safe fix, constraints / "do not retry" warnings, and how to verify]
 
-    Do NOT create multiple issues. Do NOT comment on individual issues.
-    Update the single perpetual issue by prepending the daily update.
+    Do NOT create multiple report issues. Do NOT comment on individual
+    issues, except the one-line comment on each older report you close.
 
 jobs:
   fro-bot:

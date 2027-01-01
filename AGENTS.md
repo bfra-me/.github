@@ -104,7 +104,7 @@ pnpm run build:monitor            # Build performance analysis
 - `.github/instructions/` files are consumed by AI tools, not by build system
 - `pnpm` overrides live in `pnpm-workspace.yaml` under `overrides:`
 - Fro Bot uses `FRO_BOT_PAT` + `OPENCODE_AUTH_JSON` secrets (separate from `bfra-me[bot]` app)
-- Fro Bot runs one daily unified pass (cron `30 15 * * *`) that does both proactive oversight (detect/report) and reactive autohealing (fix safe), for this repo and across the bfra-me org; there is no separate maintenance schedule or org-autoheal workflow
+- Fro Bot runs one daily unified pass (cron `11 0 * * *`) that does both proactive oversight (detect/report) and reactive autohealing (fix safe), for this repo and across the bfra-me org; there is no separate maintenance schedule or org-autoheal workflow
 - Fro Bot opens one report issue per day, titled `Daily Fro Bot Report — YYYY-MM-DD (UTC)`, and closes older report issues once today's is written (including the retired `Daily Fro Bot Report`, `Daily Maintenance Report`, `Daily Autohealing Report`, and `Org Autohealing Report` titles)
 - Org-wide scanning can be narrowed to one repo via the `target-repo` workflow_dispatch input
 - `copilot-instructions.md` references AGENTS.md — keep both in sync

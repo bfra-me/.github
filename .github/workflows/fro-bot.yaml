@@ -16,7 +16,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, review_requested]
   schedule:
-    - cron: '30 15 * * *' # daily unified pass — oversight + autohealing
+    - cron: '11 0 * * *' # daily unified pass — oversight + autohealing
   workflow_dispatch:
     inputs:
       mode:

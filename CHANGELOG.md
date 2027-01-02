@@ -1,5 +1,13 @@
 # @bfra.me/.github
 
+## 6.0.1
+### Patch Changes
+
+
+- Update npm dependency `bfra-me/renovate-config` from `5.3.2` to `5.3.3` ([#3085](https://github.com/bfra-me/.github/pull/3085))
+  
+  **Multi-package update** across 1 packages.
+
 ## 6.0.0
 ### Major Changes
 

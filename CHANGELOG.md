@@ -1,5 +1,38 @@
 # @bfra.me/.github
 
+## 6.1.0
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.174.0` to `0.175.0` ([#3090](https://github.com/bfra-me/.github/pull/3090))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `11.0.1` to `11.1.1` ([#3094](https://github.com/bfra-me/.github/pull/3094))
+
+
+### Patch Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `11.1.2` to `11.1.3` ([#3098](https://github.com/bfra-me/.github/pull/3098))
+
+
+- Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.6` to `8.1.7` ([#3093](https://github.com/bfra-me/.github/pull/3093))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `11.0.0` to `11.0.1` ([#3092](https://github.com/bfra-me/.github/pull/3092))
+
+
+- Update npm dependency `pnpm` from `11.29.1` to `11.29.2` ([#3097](https://github.com/bfra-me/.github/pull/3097))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `11.1.1` to `11.1.2` ([#3096](https://github.com/bfra-me/.github/pull/3096))
+
+
+- Update npm dependency `unified` from `11.0.5` to `11.0.6` ([#3095](https://github.com/bfra-me/.github/pull/3095))
+  
+  **Multi-package update** across 1 packages.
+
 ## 6.0.1
 ### Patch Changes
 

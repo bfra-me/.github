@@ -1,5 +1,0 @@
----
-'@bfra.me/.github': patch
----
-
-Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.6` to `8.1.7`

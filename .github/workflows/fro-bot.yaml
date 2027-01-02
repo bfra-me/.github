@@ -28,7 +28,7 @@ on:
         default: autoheal
         required: false
       prompt:
-        description: Custom prompt (overrides mode selection)
+        description: Custom prompt; replaces the built-in prompt. In autoheal mode (the default) its changes are delivered as a pull request; review mode delivers no code.
         required: false
         default: ''
       target-repo:

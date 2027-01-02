@@ -1,5 +1,11 @@
 # @bfra.me/.github
 
+## 6.0.0
+### Major Changes
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.18` to `11.0.0` ([#3082](https://github.com/bfra-me/.github/pull/3082))
+
 ## 5.0.0
 ### Major Changes
 

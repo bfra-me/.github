@@ -181,7 +181,7 @@ jobs:
           dry_run: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' }}
         if: >-
           ${{ !contains('["push", "workflow_run"]', github.event_name) || github.event.workflow_run.conclusion == 'success' || steps.filter.outputs.changes == 'true' }}
-        uses: bfra-me/renovate-action@dd909fbf87d8f6def8179a9df46dc611a1bf134d # 11.0.1
+        uses: bfra-me/renovate-action@e06e8c23e2b53b2610752aa17ab4c6fa4bfb5ba7 # 11.1.1
         with:
           autodiscover: ${{ steps.prepare.outputs.autodiscover }}
           autodiscover-filter: ${{ steps.prepare.outputs.autodiscover == 'true' && steps.prepare.outputs.repos || '[]' }}

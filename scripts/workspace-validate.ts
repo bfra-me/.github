@@ -12,6 +12,10 @@ import {join} from 'node:path'
 import process from 'node:process'
 
 import {getPackages, type Package} from '@manypkg/get-packages'
+import ts from 'typescript'
+
+// "No inputs found" and "empty files list" say nothing about whether the compiler options resolve
+const NO_INPUT_DIAGNOSTICS = new Set([18002, 18003])
 
 interface ValidationResult {
   package: Package
@@ -275,8 +279,19 @@ class WorkspaceValidator {
           })
         }
 
-        // Check for strict mode
-        if (!tsconfig.compilerOptions?.strict) {
+        // Check for strict mode on the effective options, so a value inherited through `extends` counts
+        const {options, errors} = ts.parseJsonConfigFileContent(
+          tsconfig,
+          ts.sys,
+          pkg.dir,
+          undefined,
+          tsconfigPath,
+        )
+        if (errors.some(error => !NO_INPUT_DIAGNOSTICS.has(error.code))) {
+          throw new Error(`Unable to resolve ${tsconfigPath}`)
+        }
+
+        if (!options.strict) {
           warnings.push({
             type: 'warning',
             message: 'TypeScript strict mode should be enabled',

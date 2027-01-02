@@ -26,7 +26,3 @@ shamefullyHoist: true
 shellEmulator: true
 
 strictPeerDependencies: false
-
-minimumReleaseAgeExclude:
-  - '@bfra.me/eslint-config@0.51.2 || 0.52.1 || 0.52.2 || 0.54.0'
-  - '@bfra.me/prettier-config@0.16.10 || 0.16.11 || 0.16.13'

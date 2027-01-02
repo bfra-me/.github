@@ -1,5 +1,73 @@
 # @bfra.me/.github
 
+## 5.0.0
+### Major Changes
+
+
+- Security update for npm dependency `glob` from `14.0.9` to `15.0.5` ([#3060](https://github.com/bfra-me/.github/pull/3060))
+  
+  **Multi-package update** across 1 packages.
+
+### Minor Changes
+
+
+- Update GitHub Actions workflow dependency `fro-bot/agent` from `0.173.0` to `0.174.0` ([#3061](https://github.com/bfra-me/.github/pull/3061))
+
+
+### Patch Changes
+
+
+- Update npm dependency `tsx` from `4.23.16` to `4.23.18` ([#3072](https://github.com/bfra-me/.github/pull/3072))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `glob` from `15.0.14` to `15.0.17` ([#3063](https://github.com/bfra-me/.github/pull/3063))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `minimatch` from `11.0.28` to `11.0.30` ([#3067](https://github.com/bfra-me/.github/pull/3067))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update npm dependency `glob` from `15.0.19` to `15.0.20` ([#3076](https://github.com/bfra-me/.github/pull/3076))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.15` to `10.120.16` ([#3078](https://github.com/bfra-me/.github/pull/3078))
+
+
+- Update GitHub Actions workflow dependency `peter-evans/create-pull-request` from `8.1.5` to `8.1.6` ([#3075](https://github.com/bfra-me/.github/pull/3075))
+
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.13` to `10.120.14` ([#3065](https://github.com/bfra-me/.github/pull/3065))
+
+
+- Update npm dependency `glob` from `15.0.18` to `15.0.19` ([#3071](https://github.com/bfra-me/.github/pull/3071))
+  
+  **Multi-package update** across 1 packages.
+
+- Update npm dependency `glob` from `15.0.17` to `15.0.18` ([#3066](https://github.com/bfra-me/.github/pull/3066))
+  
+  **Multi-package update** across 1 packages.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.14` to `10.120.15` ([#3068](https://github.com/bfra-me/.github/pull/3068))
+
+
+- Update npm dependency `minimatch` from `11.0.30` to `11.0.31` ([#3077](https://github.com/bfra-me/.github/pull/3077))
+  
+  **Multi-package update** for package `@bfra.me/.github`.
+
+- Update GitHub Actions workflow dependency `bfra-me/renovate-action` from `10.120.16` to `10.120.18` ([#3079](https://github.com/bfra-me/.github/pull/3079))
+
+
+- Update dependencies across 4 packages ([#3070](https://github.com/bfra-me/.github/pull/3070))
+  
+  **Dependencies updated**: `@types/node`
+  
+  **Merged changeset** combining 4 related updates across affected packages.
+  
+  **Affected packages**: `@bfra.me/.github`, `renovate-changesets`, `update-metadata`, `update-repository-settings`
+
 ## 4.54.0
 ### Minor Changes
 

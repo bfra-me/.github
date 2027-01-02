@@ -1,5 +1,17 @@
 # @bfra.me-actions/update-metadata
 
+## 0.2.5
+### Patch Changes
+
+
+- Update dependencies across 4 packages ([#3070](https://github.com/bfra-me/.github/pull/3070))
+  
+  **Dependencies updated**: `@types/node`
+  
+  **Merged changeset** combining 4 related updates across affected packages.
+  
+  **Affected packages**: `@bfra.me/.github`, `renovate-changesets`, `update-metadata`, `update-repository-settings`
+
 ## 0.2.4
 ### Patch Changes
 
